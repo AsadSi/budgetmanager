@@ -1,0 +1,27 @@
+{
+  "name": "budgetmanager",
+  "version": "1.0.0",
+  "description": "Dette er en webapp som hjælper brugeren med at holde styr på sit budget. Den vil kunne se deres nuværende beløb og fremtidig beløber.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AsadSi/budgetmanager.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/AsadSi/budgetmanager/issues"
+  },
+  "homepage": "https://github.com/AsadSi/budgetmanager#readme",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
