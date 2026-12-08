@@ -1,0 +1,37 @@
+/* alle vores farver som genbruges */
+:root {
+    --color-bg: #000:
+    --color-surface: #121212;
+    --color-border: #666666;
+    --color-text: #ffffff;
+    --color-text-muted: #a3a3a3;
+    --color-accent-start: #16a34a;
+    --color-accent-end: #4ade80;
+    --color-on-accent: #000000;
+    --color-warning-bg: #2b2300;
+    --color-warning-text: #ffd95a;
+}
+
+/* fjerner standard styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* gentagne elementer og container */
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    line-height: 1.5;
+    max-width: 480px;
+    margin: 0 auto;
+    pad: 24px 100px 24px 100px;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;    
+}
