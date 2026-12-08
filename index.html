@@ -35,7 +35,8 @@
             <p class="warning" id="warning" hidden>Din planlagte udgifter er mere end dine indkomster</p>
 
             <h3>Seneste transaktioner</h3>
-            <ul id="latest-trans-list"></ul>
+            <ul class="list" id="latest-trans-list">
+            </ul>
         </section>
 
         <!-- transaction page -->
@@ -53,7 +54,7 @@
     </main>
 
     <nav>
-        <button type="button" data-view="overview">Overblik</button>
+        <button type="button" class="active" data-view="overview">Overblik</button>
         <button type="button" data-view="transactions">Transactioner</button>
         <button type="button" data-view="statistics">Statistik</button>
         <button type="button" data-view="categories">Kategorier</button>
