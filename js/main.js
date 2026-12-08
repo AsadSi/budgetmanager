@@ -30,6 +30,49 @@ function fillCategories() {
     }
 }
 
+function formatKr(amount) {
+    return amount.toLocaleString("da-DK") + " kr.";
+}
+
+function formatDate(date) {
+    return new Date(date).toLocaleDateString("da-DK", { day: "numeric", month: "short" });
+}
+
+function renderOverview() {
+    const totals = budget.getTotals();
+    document.querySelector("#balance").textContent = formatKr(totals.income - totals.expense);
+    document.querySelector("#income").textContent = formatKr(totals.income);
+    document.querySelector("#expense").textContent = formatKr(totals.expense);
+    document.querySelector("#warning").hidden = totals.expense <= totals.income;
+
+    const list = document.querySelector("#latest-trans-list");
+    list.innerHTML = "";
+    const latest = [...budget.transactions]
+        .reverse()
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 5);
+
+    for (const t of latest) {
+        const li = document.createElement("li");
+        const info = document.createElement("div");
+
+        const name = document.createElement("p");
+        name.textContent = t.name;
+
+        const meta = document.createElement("p");
+        meta.className = "meta";
+        meta.textContent = t.category + " · " + formatDate(t.date);
+
+        const amount = document.createElement("p");
+        amount.className = t.type === "income" ? "amount income" : "amount";
+        amount.textContent = (t.type === "income" ? "+" : "−") + formatKr(t.amount);
+
+        info.append(name, meta);
+        li.append(info, amount);
+        list.append(li);
+    }
+}
+
 for (const button of navButtons) {
     button.addEventListener("click", () => showView(button.dataset.view));
 }
@@ -54,14 +97,17 @@ form.addEventListener("submit", (event) => {
             fields.recurring.checked
         );
         budget.addTransaction(transaction);
+        renderOverview();
         form.reset();
         fillCategories();
         formError.textContent = "";
         showView("overview");
+
     } catch (error) {
         formError.textContent = error.message;
     }
 });
 
 fillCategories();
+renderOverview();
 showView("overview");
