@@ -6,9 +6,12 @@ const budget = new Budget(new Storage());
 
 const navButtons = document.querySelectorAll("nav button");
 const sections = document.querySelectorAll("main section");
+const filterButtons = document.querySelectorAll(".filter");
 const form = document.querySelector("#trans-form");
 const fields = form.elements;
 const formError = document.querySelector("#form-error");
+
+let currentFilter = "all";
 
 function showView(name) {
     for (const section of sections) {
@@ -38,21 +41,15 @@ function formatDate(date) {
     return new Date(date).toLocaleDateString("da-DK", { day: "numeric", month: "short" });
 }
 
-function renderOverview() {
-    const totals = budget.getTotals();
-    document.querySelector("#balance").textContent = formatKr(totals.income - totals.expense);
-    document.querySelector("#income").textContent = formatKr(totals.income);
-    document.querySelector("#expense").textContent = formatKr(totals.expense);
-    document.querySelector("#warning").hidden = totals.expense <= totals.income;
-
-    const list = document.querySelector("#latest-trans-list");
-    list.innerHTML = "";
-    const latest = [...budget.transactions]
+function sortNewest(transactions) {
+    return [...transactions]
         .reverse()
-        .sort((a, b) => b.date.localeCompare(a.date))
-        .slice(0, 5);
+        .sort((a, b) => b.date.localeCompare(a.date));
+}
 
-    for (const t of latest) {
+function renderList(list, transactions) {
+    list.innerHTML = "";
+    for (const t of transactions) {
         const li = document.createElement("li");
         const info = document.createElement("div");
 
@@ -73,8 +70,36 @@ function renderOverview() {
     }
 }
 
+function renderOverview() {
+    const totals = budget.getTotals();
+    document.querySelector("#balance").textContent = formatKr(totals.income - totals.expense);
+    document.querySelector("#income").textContent = formatKr(totals.income);
+    document.querySelector("#expense").textContent = formatKr(totals.expense);
+    document.querySelector("#warning").hidden = totals.expense <= totals.income;
+
+    const latest = sortNewest(budget.transactions).slice(0, 5);
+    renderList(document.querySelector("#latest-trans-list"), latest);
+}
+
+function renderTransactions() {
+    const shown = budget.transactions.filter(
+        (t) => currentFilter === "all" || t.type === currentFilter
+    );
+    renderList(document.querySelector("#trans-list"), sortNewest(shown));
+}
+
 for (const button of navButtons) {
     button.addEventListener("click", () => showView(button.dataset.view));
+}
+
+for (const button of filterButtons) {
+    button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+        for (const b of filterButtons) {
+            b.classList.toggle("active", b === button);
+        }
+        renderTransactions();
+    });
 }
 
 document.querySelector("#new-trans-button").addEventListener("click", () => {
@@ -98,11 +123,11 @@ form.addEventListener("submit", (event) => {
         );
         budget.addTransaction(transaction);
         renderOverview();
+        renderTransactions();
         form.reset();
         fillCategories();
         formError.textContent = "";
         showView("overview");
-
     } catch (error) {
         formError.textContent = error.message;
     }
@@ -110,4 +135,5 @@ form.addEventListener("submit", (event) => {
 
 fillCategories();
 renderOverview();
+renderTransactions();
 showView("overview");

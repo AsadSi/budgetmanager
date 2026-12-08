@@ -41,6 +41,12 @@
 
         <!-- transaction page -->
         <section id="view-transactions">
+            <div class="filters">
+                <button type="button" class="filter active" data-filter="all">Alle</button>
+                <button type="button" class="filter" data-filter="income">Indkomst</button>
+                <button type="button" class="filter" data-filter="expense">Udgifter</button>
+            </div>
+            <ul class="list" id="trans-list"></ul>
             <button type="button" class="primary" id="new-trans-button">Ny transaktion</button>
         </section>
         
