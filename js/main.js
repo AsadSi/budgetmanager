@@ -1,8 +1,17 @@
-import { Transaction } from "./transaction.js";
-import { Storage } from "./storage.js";
+const navButtons = document.querySelectorAll("nav button");
+const sections = document.querySelectorAll("main section");
 
-const test = new Transaction("income", 1000, "McDonalds", "Food", "2024-06-01");
+function showView(name) {
+    for (const section of sections) {
+        section.hidden = section.id !== "view-" + name;
+    }
+    for (const button of navButtons) {
+        button.classList.toggle("active", button.dataset.view === name);
+    }
+}
 
-const storage = new Storage();
-storage.save([test]);
-console.log(storage.load());
+for (const button of navButtons) {
+    button.addEventListener("click", () => showView(button.dataset.view));
+}
+
+showView("overview");
