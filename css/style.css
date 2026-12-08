@@ -1,4 +1,5 @@
 /* alle vores farver som genbruges */
+
 :root {
     --color-bg: #000:
     --color-surface: #121212;
@@ -13,13 +14,15 @@
 }
 
 /* fjerner standard styling */
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* gentagne elementer og container */
+/* Main elementer */
+
 body {
     background: var(--color-bg);
     color: var(--color-text);
@@ -27,11 +30,96 @@ body {
     line-height: 1.5;
     max-width: 480px;
     margin: 0 auto;
-    pad: 24px 100px 24px 100px;
+    padding: 24px 100px 24px 100px;
 }
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+}
+
+nav button {
+    padding: 20px 0 25px 0;
+    font-size: 10px;
+    color: var(--color-text-muted);
+}
+
+/* gentagne elementer og container */
 
 button {
     font: inherit;
     color: inherit;
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;    
+}
+
+header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 0 0 24px 0;
+}
+
+header h2 {
+    font-size: 15px;
+}
+
+header button {
+    font-size: 25px;
+}
+
+h3 {
+    font-size: 15px;
+}
+
+/* vores egne elementer som genbruges */
+
+.balance-card {
+    background: linear-gradient(90deg, var(--color-accent-start), var(--color-accent-end));
+    color: var(--color-on-accent);
+    border-radius: 15px;
+    padding: 25px;
+}
+
+#balance {
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 15px 0 15px 0;
+}
+
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.card p:first-child {
+    color: var(--color-text-muted);
+    font-size: 10px;
+}
+
+.card p:last-child {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.warning {
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 10px;
+    margin-bottom: 15px;
 }
