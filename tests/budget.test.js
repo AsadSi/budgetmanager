@@ -39,3 +39,25 @@ test("removes own category but keeps starter categories", () => {
     budget.removeCategory("Food", "expense");
     expect(budget.categories.length).toBe(5);
 });
+
+
+test("updates a transaction with the same id", () => {
+    const budget = new Budget(fakeStorage);
+    const food = new Transaction("expense", 420, "McDonalds", "Food", "2026-12-01");
+    budget.addTransaction(food);
+
+    const changed = new Transaction("expense", 5000000, "McDonalds", "Food", "2026-12-01");
+    changed.id = food.id;
+    budget.updateTransaction(changed);
+
+    expect(budget.transactions.length).toBe(1);
+    expect(budget.transactions[0].amount).toBe(5000000);
+});
+
+test("throws an error when updating a missing transaction", () => {
+    const budget = new Budget(fakeStorage);
+    const food = new Transaction("expense", 5000000, "McDonalds", "Food", "2026-12-01");
+    expect(() => {
+        budget.updateTransaction(food);
+    }).toThrow("transaction not found");
+});

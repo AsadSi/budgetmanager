@@ -12,6 +12,7 @@ const fields = form.elements;
 const formError = document.querySelector("#form-error");
 
 let currentFilter = "all";
+let editingId = null;
 
 function showView(name) {
     for (const section of sections) {
@@ -66,6 +67,7 @@ function renderList(list, transactions) {
 
         info.append(name, meta);
         li.append(info, amount);
+        li.addEventListener("click", () => openForm(t));
         list.append(li);
     }
 }
@@ -88,6 +90,32 @@ function renderTransactions() {
     renderList(document.querySelector("#trans-list"), sortNewest(shown));
 }
 
+function renderAll() {
+    renderOverview();
+    renderTransactions();
+}
+
+function openForm(transaction) {
+    form.reset();
+    formError.textContent = "";
+    if (transaction) {
+        editingId = transaction.id;
+        fields.type.value = transaction.type;
+        fillCategories();
+        fields.amount.value = transaction.amount;
+        fields.name.value = transaction.name;
+        fields.category.value = transaction.category;
+        fields.date.value = transaction.date;
+        fields.recurring.checked = transaction.recurring;
+    } else {
+        editingId = null;
+        fillCategories();
+    }
+    document.querySelector("#form-title").textContent = transaction ? "Rediger transaktion" : "Ny transaktion";
+    document.querySelector("#delete-button").hidden = !transaction;
+    showView("trans-form");
+}
+
 for (const button of navButtons) {
     button.addEventListener("click", () => showView(button.dataset.view));
 }
@@ -101,6 +129,8 @@ for (const button of filterButtons) {
         renderTransactions();
     });
 }
+
+document.querySelector("#new-trans-button").addEventListener("click", () => openForm(null));
 
 document.querySelector("#new-trans-button").addEventListener("click", () => {
     showView("trans-form");
@@ -121,19 +151,30 @@ form.addEventListener("submit", (event) => {
             fields.date.value,
             fields.recurring.checked
         );
-        budget.addTransaction(transaction);
-        renderOverview();
-        renderTransactions();
-        form.reset();
-        fillCategories();
-        formError.textContent = "";
+        if (editingId) {
+            transaction.id = editingId;
+            budget.updateTransaction(transaction);
+        } else {
+            budget.addTransaction(transaction);
+        }
+        renderAll();
         showView("overview");
+
     } catch (error) {
         formError.textContent = error.message;
     }
 });
 
+document.querySelector("#delete-button").addEventListener("click", () => {
+    if (confirm("Vil du slette transaktionen?")) {
+        budget.removeTransaction(editingId);
+        renderAll();
+        showView("overview");
+    }
+});
+
+document.querySelector("#cancel-button").addEventListener("click", () => showView("overview"));
+
 fillCategories();
-renderOverview();
-renderTransactions();
+renderAll();
 showView("overview");

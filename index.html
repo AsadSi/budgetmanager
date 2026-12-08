@@ -52,7 +52,7 @@
         
         <!-- Add and edit transaction page -->
         <section id="view-trans-form">
-            <h3>Ny transaktion</h3>
+            <h3 id="form-title">Ny transaktion</h3>
             <form id="trans-form" novalidate>
                 <fieldset class="type-toggle">
                     <legend>Type</legend>
@@ -79,6 +79,8 @@
                 <p class="error" id="form-error"></p>
 
                 <button type="submit" class="primary">Gem</button>
+                <button type="button" class="secondary" id="delete-button" hidden>Slet</button>
+                <button type="button" class="secondary" id="cancel-button">Annuller</button>
             </form>
         </section>
         <!-- Statistics page -->

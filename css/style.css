@@ -194,3 +194,16 @@ h3 {
     border-radius: 10px;
     font-weight: 501;
 }
+
+.secondary {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.list li {
+    cursor: pointer;
+}
