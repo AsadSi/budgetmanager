@@ -61,3 +61,20 @@ test("throws an error when updating a missing transaction", () => {
         budget.updateTransaction(food);
     }).toThrow("transaction not found");
 });
+
+
+test("counts only transactions in the chosen month", () => {
+    const budget = new Budget(fakeStorage);
+    budget.addTransaction(new Transaction("expense", 420, "Netto", "Food", "2026-12-05"));
+    budget.addTransaction(new Transaction("expense", 20000, "Ferie", "Travel", "2027-01-10"));
+    expect(budget.getTotals("2026-12").expense).toBe(420);
+    expect(budget.getTotals("2027-01").expense).toBe(20000);
+});
+
+test("counts a fixed transaction in every month from its start", () => {
+    const budget = new Budget(fakeStorage);
+    budget.addTransaction(new Transaction("income", 18000, "Løn", "Salary", "2026-12-01", true));
+    expect(budget.getTotals("2026-11").income).toBe(0);
+    expect(budget.getTotals("2026-12").income).toBe(18000);
+    expect(budget.getTotals("2027-06").income).toBe(18000);
+});

@@ -13,6 +13,7 @@ const formError = document.querySelector("#form-error");
 
 let currentFilter = "all";
 let editingId = null;
+let currentMonth = monthKey(new Date());
 
 function showView(name) {
     for (const section of sections) {
@@ -40,6 +41,20 @@ function formatKr(amount) {
 
 function formatDate(date) {
     return new Date(date).toLocaleDateString("da-DK", { day: "numeric", month: "short" });
+}
+
+function monthKey(date) {
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
+}
+
+function formatMonth(month) {
+    return new Date(month + "-01T00:00").toLocaleDateString("da-DK", { month: "long", year: "numeric" });
+}
+
+function changeMonth(step) {
+    const [year, month] = currentMonth.split("-").map(Number);
+    currentMonth = monthKey(new Date(year, month - 1 + step, 1));
+    renderAll();
 }
 
 function sortNewest(transactions) {
@@ -73,24 +88,25 @@ function renderList(list, transactions) {
 }
 
 function renderOverview() {
-    const totals = budget.getTotals();
+    const totals = budget.getTotals(currentMonth);
     document.querySelector("#balance").textContent = formatKr(totals.income - totals.expense);
     document.querySelector("#income").textContent = formatKr(totals.income);
     document.querySelector("#expense").textContent = formatKr(totals.expense);
     document.querySelector("#warning").hidden = totals.expense <= totals.income;
 
-    const latest = sortNewest(budget.transactions).slice(0, 5);
+    const latest = sortNewest(budget.transactionsIn(currentMonth)).slice(0, 5);
     renderList(document.querySelector("#latest-trans-list"), latest);
 }
 
 function renderTransactions() {
-    const shown = budget.transactions.filter(
+    const shown = budget.transactionsIn(currentMonth).filter(
         (t) => currentFilter === "all" || t.type === currentFilter
     );
     renderList(document.querySelector("#trans-list"), sortNewest(shown));
 }
 
 function renderAll() {
+    document.querySelector("#month-label").textContent = formatMonth(currentMonth);
     renderOverview();
     renderTransactions();
 }
@@ -129,6 +145,10 @@ for (const button of filterButtons) {
         renderTransactions();
     });
 }
+
+document.querySelector("#previous-month").addEventListener("click", () => changeMonth(-1));
+
+document.querySelector("#next-month").addEventListener("click", () => changeMonth(1));
 
 document.querySelector("#new-trans-button").addEventListener("click", () => openForm(null));
 

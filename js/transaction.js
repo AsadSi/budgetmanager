@@ -13,7 +13,7 @@ export class Transaction {
             throw new Error("category is missing")
         }
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-            throw new Error("date has to fit the right format")
+            throw new Error("date has to fit the right format");
         }
 
         this.id = crypto.randomUUID();
@@ -23,5 +23,13 @@ export class Transaction {
         this.category = category;
         this.date = date;
         this.recurring = recurring;
+    }
+
+    appliesTo(month) {
+        const start = this.date.slice(0, 7);
+        if (this.recurring) {
+            return start <= month;
+        }
+        return start === month;
     }
 }

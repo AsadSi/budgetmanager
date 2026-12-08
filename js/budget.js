@@ -61,11 +61,15 @@ export class Budget {
         return balance;
     }
 
-        getTotals() {
+    transactionsIn(month) {
+        return this.transactions.filter((t) => t.appliesTo(month));
+    }
+
+    getTotals(month) {
         let income = 0;
         let expense = 0;
-        for (const t of this.transactions) {
-            if (t.type === "income") {
+        for (const t of this.transactionsIn(month)) {
+                        if (t.type === "income") {
                 income += t.amount;
             } else {
                 expense += t.amount;
