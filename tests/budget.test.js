@@ -65,7 +65,7 @@ test("throws an error when updating a missing transaction", () => {
 
 test("counts only transactions in the chosen month", () => {
     const budget = new Budget(fakeStorage);
-    budget.addTransaction(new Transaction("expense", 420, "Netto", "Food", "2026-12-05"));
+    budget.addTransaction(new Transaction("expense", 420, "KFC", "Food", "2026-12-05"));
     budget.addTransaction(new Transaction("expense", 20000, "Ferie", "Travel", "2027-01-10"));
     expect(budget.getTotals("2026-12").expense).toBe(420);
     expect(budget.getTotals("2027-01").expense).toBe(20000);
