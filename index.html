@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,7 @@
 <body>
     <header>
         <button type="button" id="previous-month" aria-label="Previous month"><</button>
-        <h2 id="month-label">January 2026</h2>
+        <h2 id="month-label">Januar 2026</h2>
         <button type="button" id="next-month" aria-label="next-month month">></button>
     </header>
 
@@ -17,23 +17,47 @@
         <!-- overview page -->
         <section id="view-overview">
             <div class="balance-card">
-                <p>Money Left</p>
+                <p>Penge Left</p>
                 <p id="balance">0 kr.</p>
             </div>   
+
+            <div class="summery">
+                <div class="card">
+                    <p>Indkomster</p>
+                    <p id="income">0 kr.</p>
+                </div>
+                <div class="card">
+                    <p>Udgifter</p>
+                    <p id="expense">0 kr.</p>
+                </div>
+            </div>
+
+            <p class="warning" id="warning" hidden>Din planlagte udgifter er mere end dine indkomster</p>
+
+            <h3>Seneste transaktioner</h3>
+            <ul id="latest-trans-list"></ul>
         </section>
+
         <!-- transaction page -->
-        <section>   
+        <section id="view-transactions">
         </section>
         <!-- Add and edit transaction page -->
-        <section>   
+        <section id="view-trans-form">
         </section>
         <!-- Statistics page -->
-        <section>   
+        <section id="view-statistics">
         </section>
         <!-- Categories page -->
-        <section>   
+        <section id="view-categories">
         </section>
     </main>
+
+    <nav>
+        <button type="button" data-view="overview">Overblik</button>
+        <button type="button" data-view="transaction">Transactioner</button>
+        <button type="button" data-view="statistics">Statistik</button>
+        <button type="button" data-view="categories">Kategorier</button>
+    </nav>
     
 <script type="module" src="js/main.js"></script>
 </body>
