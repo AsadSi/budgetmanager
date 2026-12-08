@@ -7,13 +7,13 @@ export class Transaction {
             throw new Error("Type must be either 'income' or 'expense'");
         }
         if (!name || name.trim() === "") {
-            throw new Error("name is required")
+            throw new Error("name is missing")
         }
         if (!category || category.trim() === "") {
-            throw new Error("category is required")
+            throw new Error("category is missing")
         }
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-            throw new Error("date has to fit the right format ")
+            throw new Error("date has to fit the right format")
         }
 
         this.id = crypto.randomUUID();
