@@ -29,10 +29,10 @@ test("adds a category and rejcts duplicates", () => {
     expect(budget.categories.length).toBe(6);
     expect(() => {
         budget.addCategory("gym", "expense");
-    }).toThrow("category already exists");
+    }).toThrow("Kategorien findes allerede");
 });
 
-test("removes own category but keeps starter categories", () => {
+test("emoves own category but keeps starter categories", () => {
     const budget = new Budget(fakeStorage);
     budget.addCategory("Gym", "expense");
     budget.removeCategory("Gym", "expense");
@@ -59,7 +59,7 @@ test("throws an error when updating a missing transaction", () => {
     const food = new Transaction("expense", 5000000, "McDonalds", "Food", "2026-12-01");
     expect(() => {
         budget.updateTransaction(food);
-    }).toThrow("transaction not found");
+    }).toThrow("Transaktionen findes ikke");
 });
 
 

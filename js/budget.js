@@ -32,7 +32,7 @@ export class Budget {
             (c) => c.type === type && c.name.toLowerCase() === category.name.toLowerCase()
         );
         if (exists) {
-            throw new Error("category already exists");
+            throw new Error("Kategorien findes allerede");
         }
         this.categories.push(category);
         this.saveOwnCategories();
