@@ -78,3 +78,23 @@ test("counts a fixed transaction in every month from its start", () => {
     expect(budget.getTotals("2026-12").income).toBe(18000);
     expect(budget.getTotals("2027-06").income).toBe(18000);
 });
+
+
+test("gives income and expenses for all 12 months", () => {
+    const budget = new Budget(fakeStorage);
+    budget.addTransaction(new Transaction("income", 18000, "Løn", "Salary", "2026-03-01", true));
+    const year = budget.yearTotals(2026);
+    expect(year.length).toBe(12);
+    expect(year[1].income).toBe(0);
+    expect(year[2].income).toBe(18000);
+    expect(year[11].income).toBe(18000);
+});
+
+test("gives each category's share of the expenses", () => {
+    const budget = new Budget(fakeStorage);
+    budget.addTransaction(new Transaction("expense", 300, "netto", "Food", "2026-12-05"));
+    budget.addTransaction(new Transaction("expense", 24, "Bus", "Travel", "2026-12-06"));
+    const shares = budget.categoryTotals("2026-12");
+    expect(shares[0]).toEqual({ name: "Food", total: 300, share: 93 });
+    expect(shares[1]).toEqual({ name: "Travel", total: 24, share: 7 });
+}); 

@@ -77,4 +77,28 @@ export class Budget {
         }
         return { income, expense };
     }
+
+    yearTotals(year) {
+        const result = [];
+        for (let m = 1; m <= 12; m++) {
+            const month = year + "-" + String(m).padStart(2, "0");
+            const totals = this.getTotals(month);
+            result.push({ month, income: totals.income, expense: totals.expense });
+        }
+        return result;
+    }
+
+    categoryTotals(month) {
+        const totals = {};
+        let sum = 0;
+        for (const t of this.transactionsIn(month)) {
+            if (t.type === "expense") {
+                totals[t.category] = (totals[t.category] ?? 0) + t.amount;
+                sum += t.amount;
+            }
+        }
+        return Object.entries(totals)
+            .map(([name, total]) => ({ name, total, share: Math.round((total / sum) * 100) }))
+            .sort((a, b) => b.total - a.total);
+    }
 }
