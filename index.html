@@ -109,6 +109,21 @@
 
             <h3>Mine egne</h3>
             <ul class="list" id="own-list"></ul>
+
+            <form id="category-form" novalidate>
+                <label>Navn
+                    <input name="name" type="text" maxlength="25">
+                </label>
+                <label>Type
+                    <select name="type">
+                        <option value="expense">Udgift</option>
+                        <option value="income">Indkomst</option>
+                    </select>
+                </label>
+                <p class="error" id="category-error"></p>
+                <button type="submit" class="primary">Ny kategori</button>
+            </form>
+            
         </section>
     </main>
 

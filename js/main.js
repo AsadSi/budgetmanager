@@ -25,6 +25,22 @@ function showView(name) {
     }
 }
 
+const categoryForm = document.querySelector("#category-form");
+const categoryError = document.querySelector("#category-error");
+
+categoryForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    try {
+        budget.addCategory(categoryForm.elements.name.value, categoryForm.elements.type.value);
+        categoryForm.reset();
+        categoryError.textContent = "";
+        renderCategories();
+        fillCategories();
+    } catch (error) {
+        categoryError.textContent = error.message;
+    }
+});
+
 function fillCategories() {
     fields.category.innerHTML = "";
     for (const category of budget.categories) {
@@ -173,10 +189,24 @@ function renderCategories() {
 
         if (c.builtIn) {
             const lock = document.createElement("span");
-            lock.textContent = "Locked";
+            lock.textContent = "låst";
             li.append(lock);
             builtInList.append(li);
+
         } else {
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "icon-button";
+            del.textContent = "Slet";
+            del.setAttribute("aria-label", "Slet " + c.name);
+            del.addEventListener("click", () => {
+                if (confirm("Vil du slette kategorien " + c.name + "?")) {
+                    budget.removeCategory(c.name, c.type);
+                    renderCategories();
+                    fillCategories();
+                }
+            });
+            li.append(del);
             ownList.append(li);
         }
     }

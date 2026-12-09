@@ -267,3 +267,12 @@ h3 {
 .fill.spent {
     background: linear-gradient(90deg, var(--color-accent-start), var(--color-accent-end));
 }
+
+/* kategori i js */
+
+.icon-button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
