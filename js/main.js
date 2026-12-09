@@ -1,6 +1,7 @@
 import { Transaction } from "./transaction.js";
 import { Storage } from "./storage.js";
 import { Budget } from "./budget.js";
+import { drawBarChart } from "./chart.js";
 
 const budget = new Budget(new Storage());
 
@@ -105,10 +106,22 @@ function renderTransactions() {
     renderList(document.querySelector("#trans-list"), sortNewest(shown));
 }
 
+function renderStatistics() {
+    const letters = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+    const year = Number(currentMonth.slice(0, 4));
+    const months = budget.yearTotals(year).map((m, i) => ({
+        label: letters[i],
+        income: m.income,
+        expense: m.expense,
+    }));
+    drawBarChart(document.querySelector("#year-chart"), months);
+}
+
 function renderAll() {
     document.querySelector("#month-label").textContent = formatMonth(currentMonth);
     renderOverview();
     renderTransactions();
+    renderStatistics();
 }
 
 function openForm(transaction) {
