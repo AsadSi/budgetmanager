@@ -115,6 +115,31 @@ function renderStatistics() {
         expense: m.expense,
     }));
     drawBarChart(document.querySelector("#year-chart"), months);
+
+    const categories = budget.categoryTotals(currentMonth);
+    const list = document.querySelector("#category-bars");
+    list.innerHTML = "";
+    for (const c of categories) {
+        const li = document.createElement("li");
+
+        const text = document.createElement("div");
+        text.className = "bar-text";
+        const name = document.createElement("span");
+        name.textContent = c.name;
+        const amount = document.createElement("span");
+        amount.textContent = formatKr(c.total);
+        text.append(name, amount);
+
+        const track = document.createElement("div");
+        track.className = "track";
+        const fill = document.createElement("div");
+        fill.className = "fill";
+        fill.style.width = c.share + "%";
+        track.append(fill);
+
+        li.append(text, track);
+        list.append(li);
+    }
 }
 
 function renderAll() {

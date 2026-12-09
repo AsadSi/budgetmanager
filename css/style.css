@@ -207,3 +207,45 @@ h3 {
 .list li {
     cursor: pointer;
 }
+
+/* statistic style */
+
+.stat-card {
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+.category-bars {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+}
+
+.category-bars li + li {
+    margin-top: 10px;
+}
+
+.bar-text {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.bar-text span:last-child {
+    color: var(--color-text-muted);
+}
+
+.track {
+    height: 5px;
+    background: var(--color-border);
+    border-radius: 3px;
+}
+
+.fill {
+    height: 100%;
+    background: var(--color-text);
+    border-radius: 5px;
+}
