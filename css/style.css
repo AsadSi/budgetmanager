@@ -218,6 +218,16 @@ h3 {
     border-radius: 10px;
 }
 
+.chart-title {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.stat-card canvas {
+    display: block;
+    margin: 10px auto 0;
+}
+
 .category-bars {
     list-style: none;
     padding: 0;

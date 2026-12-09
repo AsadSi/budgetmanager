@@ -106,15 +106,22 @@ function renderTransactions() {
     renderList(document.querySelector("#trans-list"), sortNewest(shown));
 }
 
+function lastMonths(count) {
+    const [year, month] = currentMonth.split("-").map(Number);
+    const result = [];
+    for (let i = count - 1; i >= 0; i--) {
+        result.push(monthKey(new Date(year, month - 1 - i, 1)));
+    }
+    return result;
+}
+
 function renderStatistics() {
-    const letters = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
-    const year = Number(currentMonth.slice(0, 4));
-    const months = budget.yearTotals(year).map((m, i) => ({
-        label: letters[i],
-        income: m.income,
-        expense: m.expense,
+    const names = ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"];
+    const months = lastMonths(6).map((month) => ({
+        label: names[Number(month.slice(5)) - 1],
+        expense: budget.getTotals(month).expense,
     }));
-    drawBarChart(document.querySelector("#year-chart"), months);
+    drawBarChart(document.querySelector("#month-chart"), months);
 
     const categories = budget.categoryTotals(currentMonth);
     const list = document.querySelector("#category-bars");
