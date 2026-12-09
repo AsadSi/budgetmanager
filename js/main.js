@@ -121,6 +121,7 @@ function renderStatistics() {
         label: names[Number(month.slice(5)) - 1],
         expense: budget.getTotals(month).expense,
     }));
+
     drawBarChart(document.querySelector("#month-chart"), months);
 
     const categories = budget.categoryTotals(currentMonth);
@@ -147,6 +148,15 @@ function renderStatistics() {
         li.append(text, track);
         list.append(li);
     }
+
+    const totals = budget.getTotals(currentMonth);
+    let percent = 0;
+    if (totals.income > 0) {
+        percent = Math.round((totals.expense / totals.income) * 100);
+    }
+    
+    document.querySelector("#spent-text").textContent = "Du har brugt " + percent + " % af din indkomst";
+    document.querySelector("#spent-fill").style.width = Math.min(percent, 100) + "%";
 }
 
 function renderAll() {

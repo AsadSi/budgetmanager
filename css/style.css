@@ -259,3 +259,11 @@ h3 {
     background: var(--color-text);
     border-radius: 5px;
 }
+
+.spent-text {
+    margin-bottom: 10px;
+}
+
+.fill.spent {
+    background: linear-gradient(90deg, var(--color-accent-start), var(--color-accent-end));
+}

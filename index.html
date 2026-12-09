@@ -86,15 +86,19 @@
 
         <!-- Statistics page -->
         <section id="view-statistics">
-            <h3>Indkomst og udgifter</h3>
             <div class="stat-card">
                 <p class="chart-title">Udgifter pr. måned</p>
                 <canvas id="month-chart" width="310" height="150"></canvas>
-            </div>            
-            <h3>fordeling af udgifter</h3>
+            </div>
             <div class="stat-card">
                 <h3>Kategorier</h3>
                 <ul class="category-bars" id="category-bars"></ul>
+            </div>
+            <div class="stat-card">
+                <p class="spent-text" id="spent-text">Du har brugt 0 % af din indkomst</p>
+                <div class="track">
+                    <div class="fill spent" id="spent-fill"></div>
+                </div>
             </div>
         </section>
 
