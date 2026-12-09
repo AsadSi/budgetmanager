@@ -9,13 +9,13 @@ test("create a category and trim the name", () => {
 test("throws an error for an empty category name", () => {
     expect(() => {
         new Category("  ", "expense");
-    }).toThrow("category name is missing");
+    }).toThrow("Kategori mangler");
 });
 
 test("throws an error for a none existing category type", () => {
     expect(() => {
         new Category("Gym", "money");
-    }).toThrow("Type must be either 'income' or 'expense'");
+    }).toThrow("Typen skal være indkomst eller udgifter");
 });
 
 test("has five built-in categories", () => {

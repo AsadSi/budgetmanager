@@ -1,10 +1,10 @@
 export class Category {
     constructor(name, type, builtIn = false) {
         if (!name || name.trim() === "") {
-            throw new Error("category name is missing");
+            throw new Error("Kategori mangler");
         }
         if (type !== "income" && type !== "expense") {
-            throw new Error("Type must be either 'income' or 'expense'");
+            throw new Error("Typen skal være indkomst eller udgifter");
         }
 
         this.name = name.trim();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,27 +7,132 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Header -->
     <header>
+        <button type="button" id="previous-month" aria-label="Previous month"><</button>
+        <h2 id="month-label">Januar 2026</h2>
+        <button type="button" id="next-month" aria-label="next-month month">></button>
     </header>
 
     <main>
-        <!-- overview page -->
-        <section>   
+        <!-- Overblik tab -->
+        <section id="view-overview">
+            <div class="balance-card">
+                <p>Penge Left</p>
+                <p id="balance">0 kr.</p>
+            </div>   
+
+            <div class="summary">
+                <div class="card">
+                    <p>Indkomster</p>
+                    <p id="income">0 kr.</p>
+                </div>
+                <div class="card">
+                    <p>Udgifter</p>
+                    <p id="expense">0 kr.</p>
+                </div>
+            </div>
+
+            <p class="warning" id="warning" hidden>Din planlagte udgifter er mere end dine indkomster</p>
+
+            <h3>Seneste transaktioner</h3>
+            <ul class="list" id="latest-trans-list">
+            </ul>
         </section>
-        <!-- transaction page -->
-        <section>   
+
+        <!-- Transaktion tab -->
+        <section id="view-transactions">
+            <div class="filters">
+                <button type="button" class="filter active" data-filter="all">Alle</button>
+                <button type="button" class="filter" data-filter="income">Indkomst</button>
+                <button type="button" class="filter" data-filter="expense">Udgifter</button>
+            </div>
+            <ul class="list" id="trans-list"></ul>
+            <button type="button" class="primary" id="new-trans-button">Ny transaktion</button>
         </section>
-        <!-- Add and edit transaction page -->
-        <section>   
+        
+        <!-- Tilføj og redigerring af transaktioner form -->
+        <section id="view-trans-form">
+            <h3 id="form-title">Ny transaktion</h3>
+            <form id="trans-form" novalidate>
+                <fieldset class="type-toggle">
+                    <legend>Type</legend>
+                    <label><input type="radio" name="type" value="expense" checked> Udgift</label>
+                    <label><input type="radio" name="type" value="income"> Indkomst</label>
+                </fieldset>
+
+                <label>Beløb (kr.)
+                    <input name="amount" type="number" min="1" step="any">
+                </label>
+                <label>Navn
+                    <input name="name" type="text" maxlength="40">
+                </label>
+                <label>Kategori
+                    <select name="category"></select>
+                </label>
+                <label>Dato
+                    <input name="date" type="date">
+                </label>
+                <label class="check">
+                    <input name="recurring" type="checkbox"> Fast hver måned
+                </label>
+
+                <p class="error" id="form-error"></p>
+
+                <button type="submit" class="primary">Gem</button>
+                <button type="button" class="secondary" id="delete-button" hidden>Slet</button>
+                <button type="button" class="secondary" id="cancel-button">Annuller</button>
+            </form>
         </section>
-        <!-- Statistics page -->
-        <section>   
+
+        <!-- Statistik tab -->
+        <section id="view-statistics">
+            <div class="stat-card">
+                <p class="chart-title">Udgifter pr. måned</p>
+                <canvas id="month-chart" width="310" height="150"></canvas>
+            </div>
+            <div class="stat-card">
+                <h3>Kategorier</h3>
+                <ul class="category-bars" id="category-bars"></ul>
+            </div>
+            <div class="stat-card">
+                <p class="spent-text" id="spent-text">Du har brugt 0 % af din indkomst</p>
+                <div class="track">
+                    <div class="fill spent" id="spent-fill"></div>
+                </div>
+            </div>
         </section>
-        <!-- Categories page -->
-        <section>   
+
+        <!-- Kategori tab -->
+        <section id="view-categories">
+            <h3>Starter</h3>
+            <ul class="list" id="builtin-list"></ul>
+
+            <h3>Mine egne</h3>
+            <ul class="list" id="own-list"></ul>
+
+            <form id="category-form" novalidate>
+                <label>Navn
+                    <input name="name" type="text" maxlength="25">
+                </label>
+                <label>Type
+                    <select name="type">
+                        <option value="expense">Udgift</option>
+                        <option value="income">Indkomst</option>
+                    </select>
+                </label>
+                <p class="error" id="category-error"></p>
+                <button type="submit" class="primary">Ny kategori</button>
+            </form>
+            
         </section>
     </main>
+
+    <nav>
+        <button type="button" class="active" data-view="overview">Overblik</button>
+        <button type="button" data-view="transactions">Transactioner</button>
+        <button type="button" data-view="statistics">Statistik</button>
+        <button type="button" data-view="categories">Kategorier</button>
+    </nav>
     
 <script type="module" src="js/main.js"></script>
 </body>
