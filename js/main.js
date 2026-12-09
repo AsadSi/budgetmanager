@@ -154,9 +154,32 @@ function renderStatistics() {
     if (totals.income > 0) {
         percent = Math.round((totals.expense / totals.income) * 100);
     }
-    
+
     document.querySelector("#spent-text").textContent = "Du har brugt " + percent + " % af din indkomst";
     document.querySelector("#spent-fill").style.width = Math.min(percent, 100) + "%";
+}
+
+function renderCategories() {
+    const builtInList = document.querySelector("#builtin-list");
+    const ownList = document.querySelector("#own-list");
+    builtInList.innerHTML = "";
+    ownList.innerHTML = "";
+
+    for (const c of budget.categories) {
+        const li = document.createElement("li");
+        const name = document.createElement("p");
+        name.textContent = c.name;
+        li.append(name);
+
+        if (c.builtIn) {
+            const lock = document.createElement("span");
+            lock.textContent = "Locked";
+            li.append(lock);
+            builtInList.append(li);
+        } else {
+            ownList.append(li);
+        }
+    }
 }
 
 function renderAll() {
@@ -251,5 +274,6 @@ document.querySelector("#delete-button").addEventListener("click", () => {
 document.querySelector("#cancel-button").addEventListener("click", () => showView("overview"));
 
 fillCategories();
+renderCategories();
 renderAll();
 showView("overview");
