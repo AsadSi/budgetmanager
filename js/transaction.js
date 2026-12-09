@@ -1,19 +1,19 @@
 export class Transaction {
     constructor(type, amount, name, category, date, recurring = false) {
         if (!Number.isFinite(amount) || amount <= 0) {
-            throw new Error("Amount must be a positive number");
+            throw new Error("Beløbet skal være positivt");
         }
         if (type !== "income" && type !== "expense") {
-            throw new Error("Type must be either 'income' or 'expense'");
+            throw new Error("Typen skal være indkomst eller udgifter");
         }
         if (!name || name.trim() === "") {
-            throw new Error("name is missing")
+            throw new Error("Navn mangler")
         }
         if (!category || category.trim() === "") {
-            throw new Error("category is missing")
+            throw new Error("Vælg kategory")
         }
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-            throw new Error("date has to fit the right format");
+            throw new Error("Dato skal passe formatten");
         }
 
         this.id = crypto.randomUUID();

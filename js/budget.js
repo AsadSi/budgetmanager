@@ -20,7 +20,7 @@ export class Budget {
     updateTransaction(updated) {
         const index = this.transactions.findIndex((t) => t.id === updated.id);
         if (index === -1) {
-            throw new Error("transaction not found");
+            throw new Error("Transaktionen findes ikke");
         }
         this.transactions[index] = updated;
         this.storage.save(this.transactions);
