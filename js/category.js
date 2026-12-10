@@ -15,10 +15,10 @@ export class Category {
 
 export function defaultCategories() {
     return [
-        new Category("Salary", "income", true),
-        new Category("Rent", "expense", true),
-        new Category("Loan", "expense", true),
-        new Category("Travel", "expense", true),
-        new Category("Food", "expense", true),
+        new Category("Løn", "income", true),
+        new Category("Husleje", "expense", true),
+        new Category("Lånafdrag", "expense", true),
+        new Category("Rejse", "expense", true),
+        new Category("Mad", "expense", true),
     ];
 }

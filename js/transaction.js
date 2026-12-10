@@ -13,7 +13,7 @@ export class Transaction {
             throw new Error("Vælg kategori")
         }
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-            throw new Error("Dato skal passe formatten");
+            throw new Error("Dato skal passe formatet");
         }
 
         this.id = crypto.randomUUID();

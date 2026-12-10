@@ -33,5 +33,5 @@ test("throws an error for a missing category", () => {
 test("throws an error for a date formatting", () => {
     expect(() => {
         new Transaction("expense", 1000, "McDonalds", "Food", "06-01-2024");
-    }).toThrow("Dato skal passe formatten");
+    }).toThrow("Dato skal passe formatet");
 });

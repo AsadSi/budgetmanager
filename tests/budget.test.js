@@ -36,7 +36,7 @@ test("emoves own category but keeps starter categories", () => {
     const budget = new Budget(fakeStorage);
     budget.addCategory("Gym", "expense");
     budget.removeCategory("Gym", "expense");
-    budget.removeCategory("Food", "expense");
+    budget.removeCategory("Mad", "expense");
     expect(budget.categories.length).toBe(5);
 });
 
